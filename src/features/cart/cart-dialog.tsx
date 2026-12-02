@@ -122,36 +122,34 @@ function CartView({ onReserve, focusOnMount }: { onReserve: () => void; focusOnM
                 </p>
                 <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
                   <QuantityStepper product={product} quantity={quantity} className="w-32" />
-                  <p className="text-right leading-tight">
-                    {isPriced(product) ? (
-                      <>
-                        <strong className="block whitespace-nowrap">{formatFcfa(product.targetPrice * quantity)}</strong>
-                        <s className="text-[0.8125rem] whitespace-nowrap text-muted-foreground">
-                          {formatFcfa(product.marketPrice * quantity)}
-                        </s>
-                      </>
-                    ) : (
-                      <strong className="block whitespace-nowrap">Prix à confirmer</strong>
-                    )}
-                  </p>
+                  {isPriced(product) && (
+                    <p className="text-right leading-tight">
+                      <strong className="block whitespace-nowrap">{formatFcfa(product.targetPrice * quantity)}</strong>
+                      <s className="text-[0.8125rem] whitespace-nowrap text-muted-foreground">
+                        {formatFcfa(product.marketPrice * quantity)}
+                      </s>
+                    </p>
+                  )}
                 </div>
               </div>
             </li>
           ))}
         </ul>
 
+        {/* Sous-total seulement si tous les packs ont un prix : sinon, aucun montant (prix masqués). */}
         <p className="mt-4 text-right text-lg">
-          Sous-total ({count} pack{count > 1 ? "s" : ""})&nbsp;: <strong className="whitespace-nowrap">{total > 0 ? formatFcfa(total) : "prix à confirmer"}</strong>
+          {unpriced === 0 ? (
+            <>
+              Sous-total ({count} pack{count > 1 ? "s" : ""})&nbsp;: <strong className="whitespace-nowrap">{formatFcfa(total)}</strong>
+            </>
+          ) : (
+            <strong>
+              {count} pack{count > 1 ? "s" : ""}
+            </strong>
+          )}
         </p>
-        {savings > 0 && (
+        {unpriced === 0 && savings > 0 && (
           <p className="text-right text-sm font-bold text-success">Vous économisez {formatFcfa(savings)}</p>
-        )}
-        {unpriced > 0 && (
-          <p className="text-right text-sm text-muted-foreground">
-            {total > 0
-              ? `${unpriced} pack${unpriced > 1 ? "s" : ""} hors sous-total : prix confirmé sur WhatsApp avant tout paiement.`
-              : "Prix confirmés sur WhatsApp avant tout paiement."}
-          </p>
         )}
 
         <NoPaymentNotice className="mt-4" />

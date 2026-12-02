@@ -55,17 +55,8 @@ export function ReservationDone({ reserved }: { reserved: Reserved }) {
             </h3>
             <p className="mt-1">
               Merci {reserved.fullName}. Vos {reserved.count} pack{reserved.count > 1 ? "s" : ""}
-              {reserved.total > 0 && ` (${formatFcfa(reserved.total)})`} sont réservés
-              {reserved.total > 0 && " au prix Ezimarket"}.
+              {reserved.unpriced === 0 && ` (${formatFcfa(reserved.total)})`} sont réservés.
             </p>
-            {reserved.unpriced > 0 && (
-              <p className="mt-1 text-sm">
-                {reserved.unpriced === reserved.count
-                  ? "Les prix restent à confirmer"
-                  : `Le prix de ${reserved.unpriced} pack${reserved.unpriced > 1 ? "s" : ""} reste à confirmer`}
-                &nbsp;: nous vous l’envoyons sur WhatsApp, et vous pourrez alors accepter ou refuser.
-              </p>
-            )}
           </div>
         </div>
 

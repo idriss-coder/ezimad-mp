@@ -36,7 +36,8 @@ export function CartButton() {
 }
 
 /**
- * Barre fixée en bas de l'écran dès que le panier contient un pack : sous-total et bouton « Réserver ».
+ * Barre fixée en bas de l'écran dès que le panier contient un pack : sous-total (ou nombre de packs si un prix
+ * manque) et bouton « Réserver ».
  * Un espace de même hauteur est réservé en fin de page pour ne rien masquer.
  */
 export function CartBar() {
@@ -49,15 +50,21 @@ export function CartBar() {
       <div aria-hidden className="h-[4.5rem]" />
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-input bg-white shadow-[0_-2px_6px_rgb(0_0_0/0.15)]">
         <div className="mx-auto flex max-w-4xl items-center justify-between gap-3 px-4 py-2.5">
-          <p className="leading-tight">
-            <span className="block text-sm text-muted-foreground">
-              Sous-total ({count} pack{count > 1 ? "s" : ""})
-            </span>
-            <strong className="text-lg whitespace-nowrap">{total > 0 ? formatFcfa(total) : "Prix à confirmer"}</strong>
-            {total > 0 && unpriced > 0 && (
-              <span className="block text-[0.8125rem] text-muted-foreground">+ {unpriced} à confirmer</span>
-            )}
-          </p>
+          {unpriced === 0 ? (
+            <p className="leading-tight">
+              <span className="block text-sm text-muted-foreground">
+                Sous-total ({count} pack{count > 1 ? "s" : ""})
+              </span>
+              <strong className="text-lg whitespace-nowrap">{formatFcfa(total)}</strong>
+            </p>
+          ) : (
+            <p className="leading-tight">
+              <span className="block text-sm text-muted-foreground">Votre panier</span>
+              <strong className="text-lg whitespace-nowrap">
+                {count} pack{count > 1 ? "s" : ""}
+              </strong>
+            </p>
+          )}
           <button type="button" onClick={openCart} className="btn-buy px-6 font-bold">
             Réserver
           </button>

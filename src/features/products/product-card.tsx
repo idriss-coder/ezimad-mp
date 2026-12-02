@@ -10,6 +10,7 @@ import { ProductPhoto } from "./product-photo";
 /**
  * Fiche produit réduite à l'essentiel (demande client) : photo, nom, contenu du pack, prix du marché barré,
  * prix Ezimarket (avec le prix à l'unité) et économie, puis « Ajouter au panier » (qui devient un sélecteur de quantité).
+ * Produit sans prix (prix masqués pendant la négociation) : aucun bloc prix, pas même « à confirmer » (demande client).
  */
 export function ProductCard({ product, eager }: { product: Product; eager: boolean }) {
   const quantity = useCartItems()[product.id] ?? 0;
@@ -35,7 +36,7 @@ export function ProductCard({ product, eager }: { product: Product; eager: boole
 
       {/* Les prix restent groupés en bas de la fiche : ils s'alignent d'une fiche à l'autre. */}
       <div className="mt-auto pt-3">
-        {isPriced(product) ? (
+        {isPriced(product) && (
           <>
             <p className="text-[0.8125rem] leading-snug text-muted-foreground">
               Prix du marché&nbsp;: <s className="whitespace-nowrap">{formatFcfa(product.marketPrice)}</s>
@@ -50,14 +51,6 @@ export function ProductCard({ product, eager }: { product: Product; eager: boole
             </p>
             <p className="mt-2.5 rounded-[2px] bg-savings px-1.5 py-1 text-center text-[0.8125rem] leading-tight font-bold text-white">
               Vous économisez <span className="whitespace-nowrap">{formatFcfa(savingsOf(product))}</span>
-            </p>
-          </>
-        ) : (
-          <>
-            <p className="text-[0.8125rem] leading-tight font-bold text-success">Prix Ezimarket</p>
-            <p className="mt-0.5 text-lg leading-tight font-bold">À confirmer</p>
-            <p className="mt-1 text-[0.8125rem] leading-snug text-muted-foreground">
-              Nous vous l’envoyons sur WhatsApp avant tout paiement.
             </p>
           </>
         )}

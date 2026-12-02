@@ -68,7 +68,7 @@ export const MAX_QUANTITY = 10;
  * `marketPrice` : prix du marché pour la même quantité achetée au détail (prix barré). Ce sont des références
  * fournies par le client, pas des relevés : le fichier source demande de les valider avant publication.
  * `targetPrice` : prix Ezimarket du pack. Montants en FCFA.
- * Les deux à `null` : prix pas encore fixé, la fiche affiche « Prix à confirmer ». Ne pas mettre de prix estimé.
+ * Les deux à `null` : prix pas encore fixé, aucun prix n'est affiché nulle part (ni « à confirmer »). Ne pas mettre de prix estimé.
  *
  * Prix masqués pendant la négociation avec les entreprises MAGZI (demande client du 02/12/2026) : tous à `null`,
  * pour qu'aucun montant ne parte au navigateur. Les prix du fichier client du 24/11/2026 sont dans le commit 73f0bc8 ;

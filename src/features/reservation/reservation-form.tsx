@@ -75,8 +75,12 @@ export function ReservationForm({ form, cart, onBack, onDone }: Props) {
           Vos coordonnées
         </h3>
         <p className="mt-1 mb-4 text-sm text-muted-foreground">
-          {count} pack{count > 1 ? "s" : ""} · <strong className="text-foreground">{total > 0 ? formatFcfa(total) : "prix à confirmer"}</strong>
-          {total > 0 && unpriced > 0 && ` (+ ${unpriced} à confirmer)`} ·
+          {count} pack{count > 1 ? "s" : ""} ·{" "}
+          {unpriced === 0 && (
+            <>
+              <strong className="text-foreground">{formatFcfa(total)}</strong> ·{" "}
+            </>
+          )}
           aucun paiement maintenant.
         </p>
 
