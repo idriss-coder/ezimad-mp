@@ -148,7 +148,9 @@ function CartView({ onReserve, focusOnMount }: { onReserve: () => void; focusOnM
         )}
         {unpriced > 0 && (
           <p className="text-right text-sm text-muted-foreground">
-            {unpriced} pack{unpriced > 1 ? "s" : ""} hors sous-total&nbsp;: prix confirmé sur WhatsApp avant tout paiement.
+            {total > 0
+              ? `${unpriced} pack${unpriced > 1 ? "s" : ""} hors sous-total : prix confirmé sur WhatsApp avant tout paiement.`
+              : "Prix confirmés sur WhatsApp avant tout paiement."}
           </p>
         )}
 

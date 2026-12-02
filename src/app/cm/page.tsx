@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
+import { Suspense } from "react";
 
 import { SiteFooter } from "@/components/shared/site-footer";
 import { SiteHeader } from "@/components/shared/site-header";
@@ -8,6 +10,8 @@ import { ShopProvider } from "@/features/cart/shop-provider";
 import { HeroBackdrop } from "@/features/offer/hero-backdrop";
 import { ProductRequestSection } from "@/features/product-requests/product-request-section";
 import { ProductList } from "@/features/products/product-list";
+import { getRegisteredCount } from "@/features/public-stats/queries";
+import { RegisteredCounter } from "@/features/public-stats/registered-counter";
 
 export const metadata: Metadata = {
   title: { absolute: "Ezimarket — Prix préférentiels pour les salariés des Zones Industrielles MAGZI de Douala" },
@@ -15,7 +19,7 @@ export const metadata: Metadata = {
 };
 
 /*
- * Page volontairement « à l'ancienne » (demande client) : le titre en haut, les produits en pack en dessous. On ajoute au panier, puis « Réserver » ouvre le dialogue du panier (coordonnées → confirmation).
+ * Page volontairement « à l'ancienne » (demande client) : le titre et le compteur d'inscrits en haut, les produits en pack en dessous. On ajoute au panier, puis « Réserver » ouvre le dialogue du panier (coordonnées → confirmation).
  * La section entreprises partenaires est masquée (code conservé dans `features/partner-leads`).
  */
 export default function CmPage() {
@@ -37,7 +41,12 @@ export default function CmPage() {
           <p className="mx-auto mt-3 max-w-2xl text-pretty sm:text-lg">
             Réservez vos packs au prix Ezimarket et économisez sur chaque produit.
           </p>
-          <NoPaymentNotice className="mx-auto mt-6 max-w-md" />
+          <div className="mt-8">
+            <Suspense fallback={<RegisteredCounter total={undefined} />}>
+              <LiveRegisteredCounter />
+            </Suspense>
+          </div>
+          <NoPaymentNotice className="mx-auto mt-8 max-w-md" />
           <a href="#produits" className="btn-buy mt-5 w-full max-w-xs text-base font-bold">
             Voir les produits
           </a>
@@ -55,4 +64,13 @@ export default function CmPage() {
       <CartBar />
     </ShopProvider>
   );
+}
+
+/*
+ * Le compteur est rendu à la requête (lecture du cache `getRegisteredCount`)
+ * plutôt qu'au prerender : le driver MongoDB ne doit pas s'exécuter pendant un prerender.
+ */
+async function LiveRegisteredCounter() {
+  await connection();
+  return <RegisteredCounter total={await getRegisteredCount()} />;
 }

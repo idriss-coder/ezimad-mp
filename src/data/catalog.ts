@@ -55,6 +55,9 @@ export const CATEGORIES = [
 export type CategoryId = (typeof CATEGORIES)[number]["id"];
 export const CATEGORY_IDS = CATEGORIES.map((c) => c.id) as [CategoryId, ...CategoryId[]];
 
+/** Nombre de salariés attendus pour le lancement : dénominateur du compteur « inscrits / attendus ». */
+export const COMMUNITY_GOAL = 2000;
+
 /** Nombre maximal de packs par produit dans le panier. */
 export const MAX_QUANTITY = 10;
 
@@ -66,6 +69,10 @@ export const MAX_QUANTITY = 10;
  * fournies par le client, pas des relevés : le fichier source demande de les valider avant publication.
  * `targetPrice` : prix Ezimarket du pack. Montants en FCFA.
  * Les deux à `null` : prix pas encore fixé, la fiche affiche « Prix à confirmer ». Ne pas mettre de prix estimé.
+ *
+ * Prix masqués pendant la négociation avec les entreprises MAGZI (demande client du 02/12/2026) : tous à `null`,
+ * pour qu'aucun montant ne parte au navigateur. Les prix du fichier client du 24/11/2026 sont dans le commit 73f0bc8 ;
+ * renseigner les prix négociés ici une fois la négociation terminée.
  * Les prix d'achat et les marges du fichier source ne doivent jamais figurer ici : ce module est envoyé au navigateur.
  *
  * Les ids sont stockés dans les réservations : ne pas les réutiliser pour un autre produit.
@@ -103,8 +110,8 @@ export const PRODUCTS = [
     unit: "bidon",
     image: "/products/huile-mayor-4x5l.jpg",
     imageAlt: "Pack de 4 bidons d’huile Mayor de 5 litres",
-    marketPrice: 28500,
-    targetPrice: 23500,
+    marketPrice: null,
+    targetPrice: null,
   },
   {
     id: "ezm-002",
@@ -114,8 +121,8 @@ export const PRODUCTS = [
     unit: "bouteille",
     image: "/products/huile-mayor-15x1l.jpg",
     imageAlt: "Carton de 15 bouteilles d’huile Mayor de 1 litre",
-    marketPrice: 20805,
-    targetPrice: 16900,
+    marketPrice: null,
+    targetPrice: null,
   },
   {
     id: "ezm-003",
@@ -125,8 +132,8 @@ export const PRODUCTS = [
     unit: "bouteille",
     image: "/products/huile-prima-palm-1l.jpg",
     imageAlt: "Bouteille d’huile Prima Palm de 1 litre",
-    marketPrice: 19500,
-    targetPrice: 16000,
+    marketPrice: null,
+    targetPrice: null,
   },
   {
     id: "ezm-004",
@@ -136,8 +143,8 @@ export const PRODUCTS = [
     unit: "savon",
     image: "/products/savon-mayor-400g.jpg",
     imageAlt: "Savon de ménage Mayor",
-    marketPrice: 5000,
-    targetPrice: 4000,
+    marketPrice: null,
+    targetPrice: null,
   },
   {
     id: "ezm-005",
@@ -147,8 +154,8 @@ export const PRODUCTS = [
     unit: "savon",
     image: "/products/savon-may-200g.jpg",
     imageAlt: "Savon de ménage May",
-    marketPrice: 2500,
-    targetPrice: 2100,
+    marketPrice: null,
+    targetPrice: null,
   },
   {
     id: "ezm-006",
@@ -158,8 +165,8 @@ export const PRODUCTS = [
     unit: "sachet",
     image: "/products/tomate-mamy-sachet-70g.jpg",
     imageAlt: "Sachet de concentré de tomates Mamy de 70 g",
-    marketPrice: 6250,
-    targetPrice: 4750,
+    marketPrice: null,
+    targetPrice: null,
   },
   {
     id: "ezm-007",
@@ -169,8 +176,8 @@ export const PRODUCTS = [
     unit: "bouteille",
     image: "/products/extra-fresco-orange.jpg",
     imageAlt: "Bouteille de jus d’orange Extra Fresco",
-    marketPrice: 9000,
-    targetPrice: 6900,
+    marketPrice: null,
+    targetPrice: null,
   },
   {
     id: "ezm-008",
@@ -180,8 +187,8 @@ export const PRODUCTS = [
     unit: "sachet",
     image: "/products/tam-tam-ananas-200ml.jpg",
     imageAlt: "Sachet de boisson Tam Tam de 200 ml",
-    marketPrice: 3600,
-    targetPrice: 2800,
+    marketPrice: null,
+    targetPrice: null,
   },
   {
     id: "ezm-009",
@@ -191,8 +198,8 @@ export const PRODUCTS = [
     unit: "pot",
     image: "/products/dolait-ninou-fraise.jpg",
     imageAlt: "Pot de yaourt Dolait Ninou de 150 g",
-    marketPrice: 1700,
-    targetPrice: 1350,
+    marketPrice: null,
+    targetPrice: null,
   },
   {
     id: "ezm-010",
@@ -202,8 +209,8 @@ export const PRODUCTS = [
     unit: "bouteille",
     image: "/products/eau-supermont.jpg",
     imageAlt: "Pack de 6 bouteilles d’eau Supermont de 1,5 L",
-    marketPrice: 1500,
-    targetPrice: 1050,
+    marketPrice: null,
+    targetPrice: null,
   },
   {
     id: "ezm-011",
@@ -213,8 +220,8 @@ export const PRODUCTS = [
     unit: "bouteille",
     image: "/products/super-jus-mangue-1l.jpg",
     imageAlt: "Bouteille de Super Jus Mangue de 1 litre",
-    marketPrice: 3600,
-    targetPrice: 2900,
+    marketPrice: null,
+    targetPrice: null,
   },
   {
     id: "ezm-012",
@@ -224,8 +231,8 @@ export const PRODUCTS = [
     unit: "bouteille",
     image: "/products/planet-orange-1l.jpg",
     imageAlt: "Bouteille de soda Planet Orange de 1 litre",
-    marketPrice: 3000,
-    targetPrice: 2600,
+    marketPrice: null,
+    targetPrice: null,
   },
   {
     id: "ezm-013",
@@ -235,8 +242,8 @@ export const PRODUCTS = [
     unit: "bouteille",
     image: "/products/american-cola.jpg",
     imageAlt: "Bouteille d’American Cola",
-    marketPrice: 3000,
-    targetPrice: 2600,
+    marketPrice: null,
+    targetPrice: null,
   },
   {
     id: "ezm-014",
@@ -246,8 +253,8 @@ export const PRODUCTS = [
     unit: "sachet",
     image: "/products/naya-super-milk.jpg",
     imageAlt: "Sachet de Naya Super Milk",
-    marketPrice: 2500,
-    targetPrice: 1900,
+    marketPrice: null,
+    targetPrice: null,
   },
   {
     id: "ezm-015",
@@ -257,8 +264,8 @@ export const PRODUCTS = [
     unit: "paquet",
     image: "/products/biscuit-naya-chocolat-paquet.jpg",
     imageAlt: "Paquet de biscuits Naya fourrés au chocolat",
-    marketPrice: 2400,
-    targetPrice: 1800,
+    marketPrice: null,
+    targetPrice: null,
   },
   {
     id: "ezm-016",
@@ -268,8 +275,8 @@ export const PRODUCTS = [
     unit: "paquet",
     image: "/products/biscuit-naya-olait-paquet.jpg",
     imageAlt: "Paquet de biscuits Naya O.lait",
-    marketPrice: 1440,
-    targetPrice: 1150,
+    marketPrice: null,
+    targetPrice: null,
   },
   {
     id: "ezm-017",
@@ -279,8 +286,8 @@ export const PRODUCTS = [
     unit: "sachet",
     image: "/products/lait-la-bergere-instant.jpg",
     imageAlt: "Sachet de lait en poudre La Bergère",
-    marketPrice: 2500,
-    targetPrice: 2100,
+    marketPrice: null,
+    targetPrice: null,
   },
   {
     id: "ezm-018",
@@ -290,10 +297,10 @@ export const PRODUCTS = [
     unit: "pot",
     image: "/products/margarine-gusta.jpg",
     imageAlt: "Pot de margarine Gusta",
-    marketPrice: 2600,
-    targetPrice: 2100,
+    marketPrice: null,
+    targetPrice: null,
   },
-  // ezm-019 (Riz Princesse, pack de 2 sacs de 25 kg, marché 30000, Ezimarket 26500) : masqué faute de photo du vrai sac (demande client du 2026-11-25).
+  // ezm-019 (Riz Princesse, pack de 2 sacs de 25 kg) : masqué faute de photo du vrai sac (demande client du 2026-11-25).
   {
     id: "ezm-020",
     name: "Sucre cristallisé",
@@ -302,8 +309,8 @@ export const PRODUCTS = [
     unit: "sachet",
     image: "/products/sucre-dolce-1kg.jpg",
     imageAlt: "Sachet de sucre Dolcé de 1 kg",
-    marketPrice: 4500,
-    targetPrice: 3900,
+    marketPrice: null,
+    targetPrice: null,
   },
   {
     id: "ezm-021",

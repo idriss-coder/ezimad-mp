@@ -1,8 +1,10 @@
 import type { FieldError as HookFieldError, UseFormRegisterReturn } from "react-hook-form";
 
+import { MAGZI_COMPANIES } from "@/data/magzi-companies";
+
 import { describedBy, Field, FieldError, RequiredMark } from "./field";
 
-type ContactField = "fullName" | "phone" | "consent" | "website";
+type ContactField = "fullName" | "phone" | "companyName" | "consent" | "website";
 
 /* Champs déjà enregistrés (`register("fullName")`…) : le composant sert aux deux formulaires, de types différents. */
 type Props<K extends ContactField> = {
@@ -59,6 +61,37 @@ export function NameAndPhoneFields({
         <input id="website" tabIndex={-1} autoComplete="off" {...fields.website} />
       </div>
     </>
+  );
+}
+
+/**
+ * Nom de l'entreprise, obligatoire à la réservation comme à la demande de produits.
+ * Saisie libre, avec les entreprises MAGZI connues proposées en suggestion.
+ */
+export function CompanyNameField({ fields, errors }: Props<"companyName">) {
+  const error = errors.companyName?.message;
+  const suggestions = MAGZI_COMPANIES.length > 0;
+
+  return (
+    <Field id="companyName" label="Nom de votre entreprise" error={error}>
+      <input
+        id="companyName"
+        autoComplete="organization"
+        list={suggestions ? "companyName-list" : undefined}
+        className="text-input"
+        aria-required
+        aria-invalid={!!error}
+        aria-describedby={describedBy("companyName", error)}
+        {...fields.companyName}
+      />
+      {suggestions && (
+        <datalist id="companyName-list">
+          {MAGZI_COMPANIES.map((company) => (
+            <option key={company.id} value={company.name} />
+          ))}
+        </datalist>
+      )}
+    </Field>
   );
 }
 

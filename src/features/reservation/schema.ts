@@ -5,7 +5,7 @@ import { normalizePhone } from "@/lib/phone";
 
 const optionalTrimmed = (max: number) => z.string().trim().max(max).optional();
 
-/** Champs communs à la réservation et à la demande de produits. */
+/** Champs communs à la réservation et à la demande de produits (nom de l’entreprise obligatoire dans les deux). */
 const contactFields = {
   fullName: z.string().trim().min(2, "Indiquez votre nom et prénom").max(100, "100 caractères maximum"),
   phone: z
@@ -13,6 +13,7 @@ const contactFields = {
     .trim()
     .min(1, "Indiquez votre numéro WhatsApp")
     .refine((value) => normalizePhone(value) !== null, "Numéro invalide. Exemple : 6 70 12 34 56"),
+  companyName: z.string().trim().min(2, "Indiquez le nom de votre entreprise").max(120, "120 caractères maximum"),
   consent: z.boolean().refine((value) => value, "Votre accord est nécessaire pour continuer"),
   /** Honeypot anti-spam : doit rester vide. */
   website: optionalTrimmed(200),
@@ -22,7 +23,6 @@ const contactFields = {
 export const reservationSchema = z.object({
   ...contactFields,
   companyId: optionalTrimmed(80),
-  companyName: z.string().trim().min(2, "Indiquez votre entreprise").max(120, "120 caractères maximum"),
   magziZone: z.enum(MAGZI_ZONE_IDS, { error: "Choisissez votre zone" }),
 });
 

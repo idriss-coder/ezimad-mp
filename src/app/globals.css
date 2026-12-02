@@ -21,6 +21,7 @@
   --color-link: var(--link);
   --color-link-hover: var(--link-hover);
   --color-savings: var(--savings);
+  --color-counter: var(--counter);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -98,6 +99,8 @@
   --link-hover: #087a27;
   /* Vert foncé des économies (5,5:1 avec du texte blanc). */
   --savings: #087a27;
+  /* Rouge des chiffres du compteur d'inscrits (5,7:1 sur blanc). */
+  --counter: #cc0c39;
   --chart-1: var(--nav-2);
   --chart-2: var(--logo-green);
   --chart-3: var(--muted-foreground);

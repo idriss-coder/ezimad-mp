@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { useForm, type DefaultValues, type UseFormReturn } from "react-hook-form";
 
-import { ConsentField, FormError, NameAndPhoneFields } from "@/components/shared/contact-fields";
+import { CompanyNameField, ConsentField, FormError, NameAndPhoneFields } from "@/components/shared/contact-fields";
 import { describedBy, Field } from "@/components/shared/field";
 import { Modal, ModalFooter } from "@/components/shared/modal";
 import { DialogClose } from "@/components/ui/dialog";
@@ -17,7 +17,14 @@ import {
 
 const PHONE_HINT = "Nous vous écrirons sur ce numéro si ces produits arrivent sur Ezimarket.";
 
-const EMPTY: DefaultValues<ProductRequestInput> = { products: "", fullName: "", phone: "", consent: false, website: "" };
+const EMPTY: DefaultValues<ProductRequestInput> = {
+  products: "",
+  fullName: "",
+  phone: "",
+  companyName: "",
+  consent: false,
+  website: "",
+};
 
 type Requested = Extract<ProductRequestResult, { ok: true }>;
 type RequestForm = UseFormReturn<ProductRequestInput, unknown, ProductRequestData>;
@@ -157,6 +164,7 @@ function ContactStep({
             errors={errors}
             phoneHint={PHONE_HINT}
           />
+          <CompanyNameField fields={{ companyName: register("companyName") }} errors={errors} />
           <ConsentField fields={{ consent: register("consent") }} errors={errors} />
         </div>
         {formError && <FormError>{formError}</FormError>}

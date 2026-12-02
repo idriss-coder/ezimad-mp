@@ -35,6 +35,7 @@ export type ProductRequestDoc = {
   products: string;
   fullName: string;
   phone: string;
+  companyName: string;
   consentAt: Date;
   createdAt: Date;
 };

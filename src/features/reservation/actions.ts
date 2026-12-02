@@ -1,12 +1,14 @@
 "use server";
 
 import { MongoServerError, ObjectId } from "mongodb";
+import { updateTag } from "next/cache";
 import type { z } from "zod";
 
 import { findCompany } from "@/data/magzi-companies";
 import { findProduct, MAX_QUANTITY } from "@/data/catalog";
 import { COLLECTIONS, getDb } from "@/lib/db/mongo";
 import { normalizePhone } from "@/lib/phone";
+import { PUBLIC_STATS_TAG } from "@/features/public-stats/tags";
 
 import {
   otherProductsSchema,
@@ -110,6 +112,7 @@ export async function reserve(
       },
       { ignoreUndefined: true },
     );
+    updateTag(PUBLIC_STATS_TAG);
     return { ok: true, reservationId: insertedId.toHexString(), fullName: data.fullName, phone, count, total, unpriced };
   } catch (error) {
     logFailure("reserve", error);
@@ -152,6 +155,7 @@ export async function requestProducts(input: ProductRequestInput): Promise<Produ
       products: data.products,
       fullName: data.fullName,
       phone: normalizePhone(data.phone)!,
+      companyName: data.companyName,
       consentAt: now,
       createdAt: now,
     });

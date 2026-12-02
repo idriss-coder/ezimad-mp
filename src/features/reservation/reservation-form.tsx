@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, useTransition } from "react";
 import type { UseFormReturn } from "react-hook-form";
 
-import { ConsentField, FormError, NameAndPhoneFields } from "@/components/shared/contact-fields";
+import { CompanyNameField, ConsentField, FormError, NameAndPhoneFields } from "@/components/shared/contact-fields";
 import { describedBy, Field } from "@/components/shared/field";
 import { ModalFooter } from "@/components/shared/modal";
 import { MAGZI_COMPANIES, MAGZI_ZONES } from "@/data/magzi-companies";
@@ -87,16 +87,9 @@ export function ReservationForm({ form, cart, onBack, onDone }: Props) {
             phoneHint={PHONE_HINT}
           />
 
-          <Field id="companyName" label="Entreprise" error={errors.companyName?.message}>
-            <input
-              id="companyName"
-              autoComplete="organization"
-              list={MAGZI_COMPANIES.length > 0 ? "magzi-companies" : undefined}
-              className="text-input"
-              aria-required
-              aria-invalid={!!errors.companyName}
-              aria-describedby={describedBy("companyName", errors.companyName?.message)}
-              {...register("companyName", {
+          <CompanyNameField
+            fields={{
+              companyName: register("companyName", {
                 // Entreprise choisie dans la liste MAGZI : on retient son id et on préremplit sa zone.
                 onChange: (event: React.ChangeEvent<HTMLInputElement>) => {
                   const name = event.target.value.trim().toLowerCase();
@@ -104,16 +97,10 @@ export function ReservationForm({ form, cart, onBack, onDone }: Props) {
                   setValue("companyId", company?.id ?? "");
                   if (company) setValue("magziZone", company.zoneId, { shouldValidate: true });
                 },
-              })}
-            />
-            {MAGZI_COMPANIES.length > 0 && (
-              <datalist id="magzi-companies">
-                {MAGZI_COMPANIES.map((company) => (
-                  <option key={company.id} value={company.name} />
-                ))}
-              </datalist>
-            )}
-          </Field>
+              }),
+            }}
+            errors={errors}
+          />
 
           <Field id="magziZone" label="Zone MAGZI" error={errors.magziZone?.message}>
             <select
