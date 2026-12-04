@@ -59,7 +59,7 @@ export const CATEGORY_IDS = CATEGORIES.map((c) => c.id) as [CategoryId, ...Categ
 export const MAX_QUANTITY = 10;
 
 /**
- * Catalogue de lancement : 20 produits, dont 1 masqué, vendus en pack (fichier client du 24/11/2026),
+ * Catalogue de lancement : 20 produits, dont 4 masqués, vendus en pack (fichier client du 24/11/2026),
  * plus 3 produits Novia (demande client du 25/11/2026) dont les prix et le contenu du pack restent à fournir par le client.
  *
  * `marketPrice` : prix du marché pour la même quantité achetée au détail (prix barré). Ce sont des références
@@ -238,39 +238,9 @@ export const PRODUCTS = [
     marketPrice: 3000,
     targetPrice: 2600,
   },
-  {
-    id: "ezm-014",
-    name: "Naya Super Milk",
-    format: "Pack de 20 sachets",
-    packSize: 20,
-    unit: "sachet",
-    image: "/products/naya-super-milk.jpg",
-    imageAlt: "Sachet de Naya Super Milk",
-    marketPrice: 2500,
-    targetPrice: 1900,
-  },
-  {
-    id: "ezm-015",
-    name: "Biscuit Naya Chocolat",
-    format: "Pack de 24 paquets",
-    packSize: 24,
-    unit: "paquet",
-    image: "/products/biscuit-naya-chocolat-paquet.jpg",
-    imageAlt: "Paquet de biscuits Naya fourrés au chocolat",
-    marketPrice: 2400,
-    targetPrice: 1800,
-  },
-  {
-    id: "ezm-016",
-    name: "Biscuit Naya Olait",
-    format: "Pack de 24 paquets",
-    packSize: 24,
-    unit: "paquet",
-    image: "/products/biscuit-naya-olait-paquet.jpg",
-    imageAlt: "Paquet de biscuits Naya O.lait",
-    marketPrice: 1440,
-    targetPrice: 1150,
-  },
+  // ezm-014 (Naya Super Milk, pack de 20 sachets, marché 2500, Ezimarket 1900), ezm-015 (Biscuit Naya Chocolat, pack de 24 paquets,
+  // marché 2400, Ezimarket 1800) et ezm-016 (Biscuit Naya Olait, pack de 24 paquets, marché 1440, Ezimarket 1150) :
+  // produits Naya retirés du site (demande client du 2026-12-04).
   {
     id: "ezm-017",
     name: "Lait La Bergère",
